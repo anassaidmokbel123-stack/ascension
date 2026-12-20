@@ -285,6 +285,7 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
     <aside class="today" aria-labelledby="todayH">
       <div><h2 id="todayH">Aujourd'hui</h2><div class="mut" id="todayDate"></div></div>
       <div id="todayList" style="display:grid;gap:10px"></div>
+      <button type="button" class="btn" id="askOpen" hidden>Répondre aux questions du jour</button>
       <a href="#liste" style="font-weight:600;color:var(--grow)" id="todayTodo">Ma liste du jour</a>
       <a href="#galerie" style="font-weight:600;color:var(--acc)" id="todayPhoto">Photo du jour</a>
       <a href="#progres" style="font-weight:600;color:var(--aqua)">Noter mon humeur et mon énergie du jour</a>
@@ -492,13 +493,25 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
 
 <dialog id="ask">
   <div class="dlg">
-    <small class="mut" id="askStep"></small>
-    <h2 id="askName"></h2>
-    <p id="askQ" style="margin:0;font-size:18px"></p>
-    <div class="big" id="askPct"></div>
-    <p class="mut" id="askSub" style="margin:0"></p>
-    <div class="yn" style="margin-top:12px"><button type="button" class="n" id="askNo">Pas aujourd'hui</button><button type="button" class="y" id="askYes">Oui, c'est fait</button></div>
-    <button type="button" class="btn ghost" id="askLater" style="margin-top:6px">Plus tard</button>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+      <button type="button" class="btn ghost" id="askBack">‹ Retour</button>
+      <small class="mut" id="askStep"></small>
+      <button type="button" class="ico" id="askClose" aria-label="Fermer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div id="askQ1">
+      <h2 id="askName"></h2>
+      <p id="askQ" style="margin:0;font-size:18px"></p>
+      <div class="big" id="askPct"></div>
+      <p class="mut" id="askSub" style="margin:0"></p>
+      <div class="yn" style="margin-top:12px"><button type="button" class="n" id="askNo" aria-pressed="false">Pas aujourd'hui</button><button type="button" class="y" id="askYes" aria-pressed="false">Oui, c'est fait</button></div>
+      <button type="button" class="btn ghost" id="askSkip" style="margin-top:6px">Passer</button>
+    </div>
+    <div id="askSum" hidden style="text-align:left">
+      <h2 style="text-align:center">Ta journée</h2>
+      <p class="mut" style="text-align:center;margin:0 0 10px">Touche un objectif pour changer ta réponse.</p>
+      <div id="askRows" style="display:grid;gap:8px"></div>
+      <button type="button" class="btn pri" id="askDone" style="width:100%;margin-top:14px">Terminé</button>
+    </div>
   </div>
 </dialog>
 
@@ -629,6 +642,7 @@ function render(){
   if(!S.goals.size)tl.innerHTML='<p class="mut" style="margin:0">Commence par un objectif. Un clic suffit :</p><div class="presets">'+PRE.map((p,i)=>'<button type="button" data-pre="'+i+'"><b>'+esc(p.name)+'</b><br><small class="mut">'+(p.unit==='m'?p.n+' mois':p.n+' jours')+(p.per<7?' · '+p.per+'×/sem.':' · chaque jour')+'</small></button>').join('')+'</div>';
   else if(!act.length)tl.innerHTML='<p class="mut" style="margin:0">Aucun objectif en cours aujourd’hui. Crée un nouveau défi pour continuer l’ascension.</p>';
   else tl.innerHTML=act.map(g=>{const v=(g.log||{})[t];return '<div class="q" style="--c:'+CAT[g.cat][1]+'"><div class="nm"><span></span>'+esc(g.name)+'</div><p>'+esc(g.q||'L’as-tu fait aujourd’hui ?')+'</p><div class="yn"><button type="button" class="n" data-ans="0" data-id="'+esc(g.id)+'" aria-pressed="'+(v===0)+'">Non</button><button type="button" class="y" data-ans="1" data-id="'+esc(g.id)+'" aria-pressed="'+(v===1)+'">Oui</button></div></div>'}).join('');
+  $('askOpen').hidden=act.length<2;
   // cards
   const list=all.filter(g=>{const s=st(g);if(filter==='fini')return s.state==='fini';if(filter==='all')return true;return g.kind===filter||g.cat===filter});
   $('cards').innerHTML=!S.goals.size?'<div class="empty"><h3 style="font-size:24px">Ta montagne t’attend</h3><p class="mut" style="margin:0">Crée un objectif (sport tous les jours pendant 9 mois, méditation, lecture…) ou un défi plus court. Chaque jour, l’application te demandera si c’est fait et ta barre se remplira.</p><div><button class="btn pri" type="button" data-add>Créer mon premier objectif</button></div></div>':!list.length?'<p class="mut">Rien dans ce filtre.</p>':list.map(card).join('');
@@ -674,9 +688,9 @@ const ro=new ResizeObserver(drawChart);ro.observe($('chart'));
 
 /* ---------- actions ---------- */
 let lastDel=null;
-function answer(id,d,v,silent){
+function answer(id,d,v,silent,force){
   const g=S.goals.get(id);if(!g)return;const log={...(g.log||{})};
-  if(log[d]===v)delete log[d];else log[d]=v;
+  if(log[d]===v){if(force)return;delete log[d]}else log[d]=v;
   const before=xpInfo().lv;putGoal({...g,log});
   if(log[d]===0)play('no');if(log[d]===1){const s2=st(S.goals.get(id));if(s2.done>=s2.target){play('summit');confetti(innerWidth/2,innerHeight/3,200,1.4)}else{play('yes');confetti(...at(answer.src),60)}}
   if(log[d]===1&&!silent){const b=$('bar-'+id);if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}const s=st(S.goals.get(id));toast(s.done>=s.target?'Sommet atteint ! Objectif accompli.':xpInfo().lv>before?'Niveau '+xpInfo().lv+' : '+LV[Math.min(LV.length-1,xpInfo().lv-1)]+' !':'+10 XP · '+Math.round(s.pct*100)+' % du chemin')}
@@ -714,23 +728,35 @@ $('gForm').addEventListener('submit',e=>{
 });
 
 /* daily prompt */
-let queue=[];
+let askIds=[],ai=0,fromSum=false;
 function maybeAsk(){
   const t=today();let seen='';try{seen=localStorage.getItem('ascension-asked')||''}catch(e){}
   if(seen===t||$('ask').open||$('gDlg').open)return;
-  queue=active().filter(g=>(g.log||{})[t]===undefined).map(g=>g.id);
-  if(!queue.length)return;try{localStorage.setItem('ascension-asked',t)}catch(e){}
-  showAsk();$('ask').showModal();
+  const ids=active().filter(g=>(g.log||{})[t]===undefined).map(g=>g.id);
+  if(!ids.length)return;try{localStorage.setItem('ascension-asked',t)}catch(e){}
+  openAsk(active().map(g=>g.id),active().findIndex(g=>(g.log||{})[t]===undefined));
 }
+function openAsk(ids,start=0){askIds=ids;ai=Math.max(0,start);fromSum=false;showAsk();if(!$('ask').open)$('ask').showModal()}
 function showAsk(){
-  const g=S.goals.get(queue[0]);if(!g){$('ask').close();return}const s=st(g);const tot=active().length;
-  $('askStep').textContent='Nouveau jour'+(tot>1?' · '+(tot-queue.length+1)+' / '+tot:'');
+  const t=today();askIds=askIds.filter(id=>S.goals.has(id));if(!askIds.length){$('ask').close();return}
+  const sum=ai>=askIds.length;$('askQ1').hidden=sum;$('askSum').hidden=!sum;const hb=ai===0&&!fromSum;$('askBack').disabled=hb;$('askBack').style.visibility=hb?'hidden':'visible';$('askSkip').textContent=fromSum?'Garder ma réponse':'Passer';
+  $('askStep').textContent=sum?'Récapitulatif':'Objectif '+(ai+1)+' / '+askIds.length;
+  if(sum){$('askRows').innerHTML=askIds.map((id,k)=>{const g=S.goals.get(id),v=(g.log||{})[t];return '<button type="button" class="q" data-goto="'+k+'" style="--c:'+CAT[g.cat][1]+';text-align:left;color:inherit;width:100%;grid-template-columns:minmax(0,1fr) auto;align-items:center"><span class="nm"><span></span>'+esc(g.name)+'</span><b style="color:'+(v===1?'var(--grow)':v===0?'var(--mut)':'var(--gold)')+'">'+(v===1?'Fait':v===0?'Pas fait':'À répondre')+'</b></button>'}).join('');return}
+  const g=S.goals.get(askIds[ai]),s=st(g),v=(g.log||{})[t];
   $('askName').textContent=g.name;$('askQ').textContent=g.q||'L’as-tu fait aujourd’hui ?';
   $('askPct').textContent=Math.round(s.pct*100)+' %';$('askPct').style.color=CAT[g.cat][1];
   $('askSub').textContent='Jour '+s.day+' sur '+s.total+(s.streak?' · série de '+s.streak+' j':'');
+  $('askYes').setAttribute('aria-pressed',v===1);$('askNo').setAttribute('aria-pressed',v===0);
 }
-const next=v=>{const id=queue.shift();answer.src=v===1?$('askYes'):null;if(v!=null)answer(id,today(),v,true);if(queue.length)showAsk();else{$('ask').close();if(v===1)toast('Journée validée. Tu montes !')}};
-$('askYes').onclick=()=>next(1);$('askNo').onclick=()=>next(0);$('askLater').onclick=()=>$('ask').close();
+function askAnswer(v){const id=askIds[ai];answer.src=v===1?$('askYes'):null;answer(id,today(),v,true,true);ai=fromSum?askIds.length:ai+1;setTimeout(showAsk,v===1?350:120)}
+$('askYes').onclick=()=>askAnswer(1);$('askNo').onclick=()=>askAnswer(0);
+$('askSkip').onclick=()=>{play('tap');ai=fromSum?askIds.length:ai+1;showAsk()};
+$('askBack').onclick=()=>{if(fromSum){play('tap');ai=askIds.length;showAsk();return}if(ai>0){play('tap');ai--;showAsk()}};
+$('askClose').onclick=()=>$('ask').close();
+$('askOpen').onclick=()=>{play('tap');const t=today(),a=active();const k=a.findIndex(g=>(g.log||{})[t]===undefined);openAsk(a.map(g=>g.id),k<0?a.length:k)};
+$('askDone').onclick=()=>{const t=today(),ok=askIds.filter(id=>(S.goals.get(id)?.log||{})[t]===1).length;$('ask').close();if(ok){play('perfect');toast(ok===askIds.length?'Journée validée à 100 %. Tu montes !':ok+' sur '+askIds.length+' validés aujourd’hui.')}};
+$('askRows').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(b){play('tap');ai=+b.dataset.goto;fromSum=true;showAsk()}});
+$('ask').addEventListener('close',()=>render());
 
 /* journal */
 const sl=[['jHumeur','oHumeur'],['jEnergie','oEnergie'],['jMental','oMental']];
