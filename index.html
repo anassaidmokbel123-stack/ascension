@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
 <title>Ascension</title>
-<meta name="claude:search" content="Application de développement personnel pour suivre ses objectifs, défis et habitudes au quotidien. Chaque jour elle demande si la séance a été faite et remplit une barre de progression sur toute la durée de l'objectif, avec séries, calendrier et niveaux. Un journal note l'humeur, l'énergie, le mental, le sommeil et le poids avec un graphique. Thème nuit à l'aube avec une montagne illustrée qu'on gravit, comme un habit tracker ou un suivi d'objectifs.">
+<meta name="claude:search" content="Application de développement personnel pour suivre ses objectifs, défis, sa liste de tâches du jour et sa transformation physique en photos. Chaque jour elle demande si la séance a été faite et remplit une barre de progression sur toute la durée de l'objectif, avec séries, calendrier et niveaux. Un journal note l'humeur, l'énergie, le mental, le sommeil et le poids avec un graphique. Thème nuit à l'aube avec une montagne illustrée qu'on gravit, comme un habit tracker ou un suivi d'objectifs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -41,8 +41,9 @@ button{cursor:pointer}
 /* top bar */
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:16px;padding-top:max(16px,env(safe-area-inset-top));position:sticky;top:0;z-index:5;background:var(--bg2);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font-family:Syne;font-weight:800;font-size:22px}
-.brand svg{width:30px;height:30px}
-.lvl{margin-left:auto;display:flex;align-items:center;gap:12px}
+.brand svg{width:30px;height:30px;flex:none}
+.lvl b{white-space:nowrap}
+.lvl{margin-left:auto;cursor:default;display:flex;align-items:center;gap:12px}
 .lvl b{font-family:Syne;font-size:18px}
 .xp{width:120px;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
 .xp i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .6s}
@@ -154,6 +155,71 @@ textarea{min-height:80px;resize:vertical}
 .wt{display:flex;gap:16px;align-items:baseline;flex-wrap:wrap;margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .wt b{font-family:Syne;font-size:30px}
 
+/* app shell */
+[hidden]{display:none!important}
+body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+[data-view][hidden]{display:none!important}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:8;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#081b1d;border-top:1px solid var(--line);padding:6px max(6px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-right))}
+.tabbar a{display:grid;justify-items:center;gap:2px;padding:6px 2px;min-height:52px;color:var(--mut);text-decoration:none;font-size:12px;font-weight:700;border-radius:14px}
+.tabbar a svg{width:26px;height:26px}
+.tabbar a[aria-current=page]{color:var(--gold)}
+.tabbar a[aria-current=page] svg{transform:translateY(-1px)}
+.tw{animation:tw 3.2s ease-in-out infinite alternate}
+.tw:nth-child(2n){animation-duration:2.3s}.tw:nth-child(3n){animation-duration:4.1s;animation-delay:-1s}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.quote{margin:0;padding:12px 14px;border-radius:14px;background:var(--bg2);font-style:italic;color:#e9dfcf;border-left:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.lvup{position:fixed;inset:0;z-index:19;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(255,198,109,.35),rgba(4,14,16,.88) 60%);text-align:center;padding:24px}
+.lvup[hidden]{display:none}
+.lvup div{animation:rise .9s cubic-bezier(.2,.9,.2,1.2)}
+.lvup small{display:block;font-weight:700;color:var(--gold);font-size:18px}
+.lvup b{display:block;font-family:Syne;font-weight:800;font-size:clamp(64px,18vw,130px);line-height:1;color:var(--ink)}
+.lvup span{display:block;font-family:Syne;font-size:30px;color:var(--gold);margin-top:6px}
+@keyframes rise{from{transform:scale(.6) translateY(30px);opacity:0}}
+.snd{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:none;display:grid;place-items:center;color:var(--ink)}
+.snd svg{width:22px;height:22px}
+.snd[aria-pressed=false]{color:var(--mut)}
+.set{display:grid;gap:4px}
+.set label{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:600}
+.set input[type=checkbox]{width:24px;height:24px;accent-color:var(--gold)}
+
+/* gallery */
+.gal{background:#0a1f22}
+.gtop{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:end;margin-bottom:18px}
+.gstat b{font-family:Syne;font-size:clamp(44px,8vw,72px);line-height:1;color:var(--acc);display:block}
+.gstat .bar{margin-top:12px;--c:var(--acc)}
+.gbtns{display:flex;gap:8px;flex-wrap:wrap}
+.gbtns label{display:inline-flex;align-items:center;cursor:pointer}
+.ggrid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.stage{position:relative;aspect-ratio:3/4;border-radius:22px;overflow:hidden;background:#06171a;max-height:72vh;margin-inline:auto;width:100%}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.stage .top{position:absolute;inset:0;clip-path:inset(0 0 0 50%)}
+.stage .div{position:absolute;top:0;bottom:0;left:50%;width:3px;background:var(--ink);box-shadow:0 0 0 1px rgba(0,0,0,.3);pointer-events:none}
+.stage .div::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:var(--ink)}
+.stage input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.stage .lab{position:absolute;bottom:12px;padding:6px 10px;border-radius:10px;background:rgba(6,23,26,.8);font-weight:700;font-size:14px;pointer-events:none}
+.stage .empty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mut)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.ctl select{flex:1 1 140px;width:auto}
+.pgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:6px}
+.pgrid2 button{position:relative;aspect-ratio:3/4;border:0;border-radius:10px;overflow:hidden;padding:0;background:#06171a}
+.pgrid2 img{width:100%;height:100%;object-fit:cover;display:block}
+.pgrid2 span{position:absolute;left:4px;bottom:4px;font-size:12px;font-weight:800;background:rgba(6,23,26,.8);border-radius:6px;padding:1px 5px}
+.mh{font-family:Syne;font-size:20px;margin:18px 0 8px}
+.lock{background:var(--panel);border-radius:22px;padding:28px;display:grid;gap:14px;justify-items:center;text-align:center}
+.lock svg{width:56px;height:56px;color:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,72px);gap:12px;justify-content:center;margin-top:8px}
+.pad button{height:72px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);font-family:Syne;font-size:26px;font-weight:700}
+.pad button:active{background:var(--line)}
+.dots{display:flex;gap:14px;justify-content:center;margin:8px 0}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--ink)}
+.dots i.on{background:var(--ink)}
+.dots.bad{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+#phView{width:min(640px,calc(100vw - 16px))}
+#phView img{display:block;width:100%;max-height:70dvh;object-fit:contain;background:#06171a}
+@media(max-width:860px){.ggrid2{grid-template-columns:minmax(0,1fr)}.gtop{grid-template-columns:minmax(0,1fr)}}
+
 /* dialogs */
 dialog{border:0;border-radius:24px;padding:0;background:var(--panel);color:var(--ink);width:min(520px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
 dialog::backdrop{background:rgba(4,14,16,.75)}
@@ -164,16 +230,16 @@ dialog::backdrop{background:rgba(4,14,16,.75)}
 #ask .dlg{text-align:center;gap:10px}
 #ask .big{font-size:64px}
 #ask .yn button{min-height:56px;font-size:18px}
-.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9;max-width:calc(100vw - 32px)}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 12px 10px 18px;border-radius:14px;display:flex;gap:12px;align-items:center;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.4);z-index:9;max-width:calc(100vw - 32px)}
 .toast[hidden]{display:none}
 .toast button{border:0;background:var(--bg);color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font-weight:700}
 foot{display:block}
 footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
 
 @media(max-width:860px){.hgrid,.pgrid{grid-template-columns:minmax(0,1fr)}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.scene{min-height:330px}}
-@media(max-width:600px){.sync{display:none}.top{padding-block:10px;padding-top:max(10px,env(safe-area-inset-top))}}
+@media(max-width:600px){.sync{display:none}.top{flex-wrap:nowrap;gap:10px}.lvl small,.lvl .xp{display:none}.brand{font-size:20px}.lvl{gap:8px}.top{padding-block:10px;padding-top:max(10px,env(safe-area-inset-top))}}
 @media(max-width:420px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}.xp{width:70px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.tw{opacity:.7}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -182,9 +248,10 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 28 13 9l5 8 3-5 9 16Z" fill="#ff7b54"/><path d="m13 9 3.2 5.1-3.2-1.6-2.6 1.8Z" fill="#f4efe6"/></svg>Ascension</div>
   <span class="sync" id="sync"></span>
   <div class="lvl"><div><small class="mut" id="lvlName">Éveil</small><div class="xp"><i id="xpBar" style="width:0"></i></div></div><b id="lvlNum">Niv. 1</b></div>
+  <button type="button" class="snd" id="sndBtn" aria-pressed="true" aria-label="Sons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z"/><path id="sndWave" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
 </header>
 
-<section class="hero band">
+<section class="hero band" data-view="accueil">
   <div class="wrap hgrid">
     <div class="scene" id="scene">
       <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -195,7 +262,7 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
           <linearGradient id="mtn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1d4b50"/><stop offset="1" stop-color="#163d42"/></linearGradient>
         </defs>
         <rect width="800" height="480" fill="url(#sky)"/>
-        <g fill="#f4efe6" opacity=".7"><circle cx="70" cy="60" r="1.6"/><circle cx="150" cy="120" r="1.2"/><circle cx="260" cy="40" r="1.5"/><circle cx="560" cy="70" r="1.3"/><circle cx="690" cy="40" r="1.7"/><circle cx="740" cy="130" r="1.1"/><circle cx="610" cy="150" r="1"/><circle cx="330" cy="110" r="1"/></g>
+        <g fill="#f4efe6"><circle class="tw" cx="70" cy="60" r="1.6"/><circle class="tw" cx="150" cy="120" r="1.2"/><circle class="tw" cx="260" cy="40" r="1.5"/><circle class="tw" cx="560" cy="70" r="1.3"/><circle class="tw" cx="690" cy="40" r="1.7"/><circle class="tw" cx="740" cy="130" r="1.1"/><circle class="tw" cx="610" cy="150" r="1"/><circle class="tw" cx="330" cy="110" r="1"/><circle class="tw" cx="30" cy="150" r="1.2"/><circle class="tw" cx="470" cy="30" r="1.4"/><circle class="tw" cx="780" cy="80" r="1.3"/><circle class="tw" cx="200" cy="80" r="0.9"/><circle class="tw" cx="520" cy="130" r="1.1"/><circle class="tw" cx="400" cy="60" r="1.2"/></g>
         <circle cx="700" cy="350" r="130" fill="url(#sun)"/>
         <g transform="translate(150 12)"><path d="M-200 380 0 360 90 300 170 330 280 250 360 300 470 230 560 290 650 240 800 320V480H0Z" fill="url(#far)" opacity=".55"/>
         <path d="M-200 480V400L0 385 150 300 250 345 420 90 540 270 610 235 800 360V480Z" fill="url(#mtn)"/>
@@ -219,12 +286,14 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
       <div><h2 id="todayH">Aujourd'hui</h2><div class="mut" id="todayDate"></div></div>
       <div id="todayList" style="display:grid;gap:10px"></div>
       <a href="#liste" style="font-weight:600;color:var(--grow)" id="todayTodo">Ma liste du jour</a>
-      <a href="#progression" style="font-weight:600;color:var(--aqua)">Noter mon humeur et mon énergie du jour</a>
+      <a href="#galerie" style="font-weight:600;color:var(--acc)" id="todayPhoto">Photo du jour</a>
+      <a href="#progres" style="font-weight:600;color:var(--aqua)">Noter mon humeur et mon énergie du jour</a>
+      <p class="quote" id="quote"></p>
     </aside>
   </div>
 </section>
 
-<section class="band todo" id="liste">
+<section class="band todo" id="liste" data-view="liste" hidden>
   <div class="wrap">
     <div class="sec-h"><div><h2>Ma liste du jour</h2><p>Les petites victoires qui font une grande journée. Coche-les au fil de la journée ; les tâches « chaque jour » reviennent automatiquement.</p></div></div>
     <div class="tgrid">
@@ -250,7 +319,7 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
   </div>
 </section>
 
-<section class="band" id="objectifs">
+<section class="band" id="objectifs" data-view="objectifs" hidden>
   <div class="wrap">
     <div class="sec-h">
       <div><h2>Objectifs et défis</h2><p>La barre se remplit à chaque « oui ». Le trait blanc montre où tu devrais être aujourd'hui pour finir à temps. Touche une case du calendrier pour corriger un jour.</p></div>
@@ -269,7 +338,7 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
   </div>
 </section>
 
-<section class="band prog" id="progression">
+<section class="band prog" id="progression" data-view="progres" hidden>
   <div class="wrap">
     <div class="sec-h"><div><h2>Ta progression</h2><p>Note chaque jour ton état physique et mental. Les courbes montrent les 30 derniers jours.</p></div></div>
     <div class="kpis">
@@ -307,10 +376,95 @@ footer{padding-block:28px;padding-bottom:max(28px,env(safe-area-inset-bottom));c
   </div>
 </section>
 
-<footer class="band"><div class="wrap" style="display:grid;gap:12px">
-  <div>Tes données restent sur ton iPhone, dans l'application. Pense à faire une sauvegarde de temps en temps.</div>
+<footer class="band" data-view="progres" hidden><div class="wrap" style="display:grid;gap:12px">
+  <h3 style="font-size:24px;color:var(--ink)">Réglages</h3>
+  <div class="set">
+    <label><input type="checkbox" id="setSnd" checked> Sons et effets</label>
+    <label><input type="checkbox" id="setAmb"> Ambiance sonore de montagne (vent doux)</label>
+    <label><input type="checkbox" id="setFx" checked> Animations de célébration</label>
+  </div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="pinSet">Définir le code de la galerie</button><button class="btn ghost" type="button" id="pinOff" hidden>Retirer le code</button></div>
+  <div>Tes objectifs, ta liste et ton journal restent sur ton iPhone. La sauvegarde ci-dessous ne contient pas tes photos : elles ne quittent jamais l'appareil.</div>
   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="bkOut">Exporter une sauvegarde</button><label class="btn" style="display:inline-flex;align-items:center;cursor:pointer">Restaurer une sauvegarde<input type="file" id="bkIn" accept=".json,application/json" hidden></label></div>
 </div></footer>
+
+<section class="band gal" id="galerie" data-view="galerie" hidden>
+  <div class="wrap">
+    <div class="sec-h"><div><h2>Ma transformation</h2><p>Une photo par jour. Tes photos restent uniquement sur cet iPhone, dans l'app : elles ne sont envoyées nulle part (ni internet, ni Claude, ni ta pellicule iCloud).</p></div></div>
+    <div class="lock" id="gLock" hidden>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <h3 style="font-size:26px">Galerie verrouillée</h3>
+      <p class="mut" style="margin:0">Entre ton code pour voir tes photos.</p>
+      <button class="btn pri" type="button" id="gUnlock">Déverrouiller</button>
+    </div>
+    <div id="gMain">
+      <div class="gtop">
+        <div class="gstat"><b id="phDay">Jour 1</b><span class="mut" id="phSub"></span><div class="bar"><i id="phBar" style="width:0"></i></div></div>
+        <div class="gbtns">
+          <label class="btn pri">Prendre la photo du jour<input type="file" accept="image/*" capture="user" id="phCam" hidden></label>
+          <label class="btn">Importer<input type="file" accept="image/*" id="phImp" hidden></label>
+        </div>
+      </div>
+      <div class="ggrid2">
+        <div>
+          <div class="stage" id="stage">
+            <img id="cA" alt=""><div class="top" id="cTop"><img id="cB" alt=""></div><div class="div" id="cDiv"></div>
+            <span class="lab" id="lA" style="left:12px"></span><span class="lab" id="lB" style="right:12px"></span>
+            <input type="range" id="cR" min="0" max="100" value="50" aria-label="Comparer avant et après">
+            <div class="empty" id="cEmpty">Prends ta première photo : elle sera ton point de départ.<br>Garde le même endroit, la même lumière et la même pose chaque jour.</div>
+          </div>
+          <div class="ctl">
+            <select id="cFrom" aria-label="Photo avant"></select><select id="cTo" aria-label="Photo après"></select>
+          </div>
+          <div class="ctl">
+            <button class="btn pri" type="button" id="tlPlay">Lancer le timelapse</button>
+            <select id="tlSpeed" aria-label="Vitesse"><option value="300">Lent</option><option value="160" selected>Normal</option><option value="80">Rapide</option></select>
+          </div>
+        </div>
+        <div>
+          <div class="row2" style="margin-bottom:6px">
+            <div><label for="galStart" style="font-weight:600;display:block;margin-bottom:6px">Début du suivi</label><input type="date" id="galStart"></div>
+            <div><label for="galMonths" style="font-weight:600;display:block;margin-bottom:6px">Durée (mois)</label><input type="number" id="galMonths" min="1" max="36" inputmode="numeric"></div>
+          </div>
+          <div id="pGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="tabbar" aria-label="Navigation">
+  <a href="#accueil" data-tab="accueil"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 20 9 7l4 6 2-3 7 10Z"/></svg>Sommet</a>
+  <a href="#liste" data-tab="liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m4 7 2 2 4-4M4 16l2 2 4-4M13 7h7M13 16h7"/></svg>Liste</a>
+  <a href="#objectifs" data-tab="objectifs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>Objectifs</a>
+  <a href="#galerie" data-tab="galerie"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8h4l2-3h6l2 3h4v12H3Z"/><circle cx="12" cy="13" r="4"/></svg>Galerie</a>
+  <a href="#progres" data-tab="progres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20h18M6 16v-4M11 16V8M16 16v-6M21 16V5"/></svg>Progrès</a>
+</nav>
+
+<dialog id="phView">
+  <div class="dlg" style="padding:12px">
+    <img id="pvImg" alt="">
+    <div style="display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="btn" type="button" id="pvPrev" aria-label="Photo précédente">‹</button>
+      <div style="flex:1;text-align:center"><b id="pvDate"></b><div class="mut" id="pvDay"></div></div>
+      <button class="btn" type="button" id="pvNext" aria-label="Photo suivante">›</button>
+    </div>
+    <div class="acts"><button class="btn ghost" type="button" id="pvDel">Supprimer</button><button class="btn pri" type="button" id="pvClose">Fermer</button></div>
+  </div>
+</dialog>
+
+<dialog id="pinDlg">
+  <div class="dlg" style="text-align:center">
+    <h2 id="pinTitle">Code</h2>
+    <p class="mut" id="pinSub" style="margin:0"></p>
+    <div class="dots" id="pinDots"><i></i><i></i><i></i><i></i></div>
+    <div class="pad" id="pad"></div>
+    <div class="acts" style="justify-content:space-between"><button class="btn ghost" type="button" id="pinForgot">Code oublié ?</button><button class="btn ghost" type="button" id="pinCancel">Annuler</button></div>
+  </div>
+</dialog>
+
+<div class="lvup" id="lvup" hidden><div><small>Niveau atteint</small><b id="lvupN">2</b><span id="lvupT">Initié</span><p class="mut">Touche pour continuer</p></div></div>
+<canvas id="fx" aria-hidden="true"></canvas>
 
 <dialog id="gDlg">
   <form class="dlg" id="gForm" method="dialog">
@@ -373,12 +527,67 @@ const PRE=[
 ];
 const endFrom=(start,n,unit)=>{if(unit==='j')return addDays(start,n-1);if(unit==='s')return addDays(start,n*7-1);const d=parse(start);d.setMonth(d.getMonth()+n);d.setDate(d.getDate()-1);return key(d)};
 
+/* ---------- préférences ---------- */
+const PREF=(()=>{try{return JSON.parse(localStorage.getItem('ascension-pref')||'{}')}catch(e){return{}}})();
+PREF.snd??=true;PREF.fx??=true;PREF.amb??=false;
+const savePref=()=>{try{localStorage.setItem('ascension-pref',JSON.stringify(PREF))}catch(e){}};
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* ---------- sons (synthétisés, aucun fichier) ---------- */
+let AC=null,MASTER=null;
+function ac(){if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;AC=new C();MASTER=AC.createGain();MASTER.gain.value=.7;MASTER.connect(AC.destination)}if(AC.state==='suspended')AC.resume();return AC}
+function tone(f,t0,dur,{type='sine',vol=.18,bell=false,slide=0}={}){
+  const a=ac();if(!a)return;const t=a.currentTime+t0;const o=a.createOscillator(),g=a.createGain();
+  o.type=type;o.frequency.setValueAtTime(f,t);if(slide)o.frequency.exponentialRampToValueAtTime(f*slide,t+dur);
+  g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g);g.connect(MASTER);o.start(t);o.stop(t+dur+.05);
+  if(bell){const o2=a.createOscillator(),g2=a.createGain();o2.frequency.value=f*2.76;g2.gain.setValueAtTime(0.0001,t);g2.gain.exponentialRampToValueAtTime(vol*.25,t+.01);g2.gain.exponentialRampToValueAtTime(0.0001,t+dur*.5);o2.connect(g2);g2.connect(MASTER);o2.start(t);o2.stop(t+dur)}
+}
+function noise(t0,dur,{vol=.2,freq=3000,q=.8}={}){const a=ac();if(!a)return;const b=a.createBuffer(1,a.sampleRate*dur,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),t=a.currentTime+t0;s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=q;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(0.0001,t+dur);s.connect(f);f.connect(g);g.connect(MASTER);s.start(t)}
+const SND={
+  tap:()=>tone(1400,0,.05,{vol:.04}),
+  yes:()=>{[523.25,783.99,1046.5].forEach((f,i)=>tone(f,i*.09,.9,{bell:true,vol:.16}))},
+  no:()=>tone(240,0,.35,{type:'triangle',vol:.08,slide:.8}),
+  check:()=>{tone(988,0,.25,{bell:true,vol:.12});tone(1318.5,.06,.3,{bell:true,vol:.1})},
+  uncheck:()=>tone(520,0,.12,{type:'triangle',vol:.05}),
+  perfect:()=>{[523.25,659.25,783.99,1046.5,1318.5,1568].forEach((f,i)=>tone(f,i*.08,1.1,{bell:true,vol:.13}))},
+  level:()=>{[392,523.25,659.25,783.99].forEach((f,i)=>tone(f,i*.12,.5,{type:'triangle',vol:.12}));[523.25,659.25,783.99,1046.5].forEach(f=>tone(f,.55,2.2,{type:'sine',vol:.07}));[2093,2637,3136].forEach((f,i)=>tone(f,.6+i*.15,1,{bell:true,vol:.04}))},
+  summit:()=>{SND.level();setTimeout(SND.perfect,900)},
+  shutter:()=>{noise(0,.06,{vol:.35,freq:4000});noise(.07,.05,{vol:.25,freq:2500})},
+  unlock:()=>{tone(660,0,.15,{vol:.08});tone(990,.1,.3,{bell:true,vol:.1})},
+  wrong:()=>{tone(180,0,.15,{type:'square',vol:.04});tone(150,.15,.2,{type:'square',vol:.04})}
+};
+const play=n=>{if(PREF.snd)try{SND[n]()}catch(e){}};
+/* ambiance : vent filtré + nappe grave */
+let AMB=null;
+function ambOn(){const a=ac();if(!a||AMB)return;const len=a.sampleRate*4,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);let last=0;for(let i=0;i<len;i++){last=(last+.02*(Math.random()*2-1))/1.02;d[i]=last*3.5}
+  const src=a.createBufferSource();src.buffer=b;src.loop=true;const f=a.createBiquadFilter();f.type='bandpass';f.frequency.value=500;f.Q.value=.7;
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=.07;lg.gain.value=300;lfo.connect(lg);lg.connect(f.frequency);
+  const g=a.createGain();g.gain.setValueAtTime(0.0001,a.currentTime);g.gain.exponentialRampToValueAtTime(.35,a.currentTime+3);
+  const pads=[110,164.8,220].map((fr,i)=>{const o=a.createOscillator(),og=a.createGain();o.frequency.value=fr;og.gain.value=[.025,.015,.008][i];o.connect(og);og.connect(g);o.start();return o});
+  src.connect(f);f.connect(g);g.connect(MASTER);src.start();lfo.start();AMB={g,stop:()=>{g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+1.2);setTimeout(()=>{try{src.stop();lfo.stop();pads.forEach(o=>o.stop())}catch(e){}},1300)}}}
+function ambOff(){if(AMB){AMB.stop();AMB=null}}
+
+/* ---------- effets visuels ---------- */
+const FX=document.getElementById('fx');let parts=[],fxRun=false;
+function confetti(x,y,n=80,spread=1){if(!PREF.fx||RM.matches)return;const W=innerWidth,H=innerHeight;x??=W/2;y??=H/2;const cols=['#ff7b54','#ffc66d','#7fd6dc','#a8e36d','#f4efe6'];
+  for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,v=(4+Math.random()*8)*spread;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6*spread,r:3+Math.random()*4,c:cols[i%cols.length],rot:Math.random()*6,vr:Math.random()*.3-.15,life:1})}
+  if(!fxRun){fxRun=true;requestAnimationFrame(fxLoop)}}
+function fxLoop(){const d=devicePixelRatio||1,W=innerWidth,H=innerHeight;if(FX.width!==W*d||FX.height!==H*d){FX.width=W*d;FX.height=H*d}const c=FX.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,W,H);
+  parts=parts.filter(p=>p.life>0&&p.y<H+20);parts.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;p.life-=.007;c.save();c.globalAlpha=Math.max(0,Math.min(1,p.life*2));c.translate(p.x,p.y);c.rotate(p.rot);c.fillStyle=p.c;c.fillRect(-p.r,-p.r/2,p.r*2,p.r);c.restore()});
+  if(parts.length)requestAnimationFrame(fxLoop);else{fxRun=false;c.clearRect(0,0,W,H)}}
+const at=el=>{if(!el)return[];const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+function levelUp(lv,name){play('level');$('lvupN').textContent=lv;$('lvupT').textContent=name;$('lvup').hidden=false;confetti(innerWidth/2,innerHeight*.45,160,1.3);clearTimeout(levelUp.t);levelUp.t=setTimeout(()=>$('lvup').hidden=true,3200)}
+$('lvup').onclick=()=>$('lvup').hidden=true;
+const QUOTES=['Un petit pas chaque jour, et la montagne finit par rétrécir.','Tu n’as pas besoin d’être motivé, seulement d’être régulier.','La version de toi dans 9 mois te remercie déjà.','Le sommet se gagne dans les jours ordinaires.','Fais-le fatigué. Fais-le sans envie. Mais fais-le.','Chaque « oui » est une brique de la personne que tu deviens.','La discipline, c’est se souvenir de ce que tu veux vraiment.','Aujourd’hui compte. Même s’il est petit.','Ne casse pas la chaîne.','Lent, c’est toujours plus rapide que jamais.','Ton seul adversaire, c’est le toi d’hier.','Le confort ne t’a jamais fait grandir.','Tombe sept fois, relève-toi huit.','Ce que tu répètes, tu le deviens.'];
+
 /* ---------- state & storage ---------- */
-const S={goals:new Map(),journal:new Map(),routine:[],days:{}};
+const S={goals:new Map(),journal:new Map(),routine:[],days:{},gal:{}};
 let filter='all';
 const LS='ascension-v1';
-try{const o=JSON.parse(localStorage.getItem(LS)||'{}');(o.goals||[]).forEach(g=>S.goals.set(g.id,g));(o.journal||[]).forEach(j=>S.journal.set(j.date,j));S.routine=o.routine||[];S.days=o.days||{}}catch(e){}
-const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({goals:[...S.goals.values()],journal:[...S.journal.values()],routine:S.routine,days:S.days}))}catch(e){toast('Impossible d’enregistrer : stockage plein.')}};
+try{const o=JSON.parse(localStorage.getItem(LS)||'{}');(o.goals||[]).forEach(g=>S.goals.set(g.id,g));(o.journal||[]).forEach(j=>S.journal.set(j.date,j));S.routine=o.routine||[];S.days=o.days||{};S.gal=o.gal||{}}catch(e){}
+const saveLocal=()=>{try{localStorage.setItem(LS,JSON.stringify({goals:[...S.goals.values()],journal:[...S.journal.values()],routine:S.routine,days:S.days,gal:S.gal}))}catch(e){toast('Impossible d’enregistrer : stockage plein.')}};
 function putGoal(g){S.goals.set(g.id,g);saveLocal();render()}
 function delGoal(id){S.goals.delete(id);saveLocal();render()}
 function putJ(j){S.journal.set(j.date,j);saveLocal();render()}
@@ -403,17 +612,18 @@ function xpInfo(){let s=0;S.goals.forEach(g=>{for(const k in g.log||{})if(g.log[
 /* ---------- render ---------- */
 const svgI={pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 21V4m0 0h11l-2 4 2 4H5"/></svg>',edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg>',del:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>'};
 
+let lastLv=0,mePct=null,meAnim=0;
 function render(){
   const t=today();
   $('todayDate').textContent=parse(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
   // level
-  const X=xpInfo();$('lvlNum').textContent='Niv. '+X.lv;$('lvlName').textContent=LV[Math.min(LV.length-1,X.lv-1)]+' · '+X.xp+' XP';$('xpBar').style.width=Math.round(X.frac*100)+'%';
+  const X=xpInfo();if(lastLv&&X.lv>lastLv)setTimeout(()=>levelUp(X.lv,LV[Math.min(LV.length-1,X.lv-1)]),350);lastLv=X.lv;$('quote').textContent='« '+QUOTES[diff('2024-01-01',t)%QUOTES.length]+' »';$('todayPhoto').textContent=PH.has(t)?'Photo du jour : prise':'Photo du jour : à prendre';$('lvlNum').textContent='Niv. '+X.lv;$('lvlName').textContent=LV[Math.min(LV.length-1,X.lv-1)]+' · '+X.xp+' XP';$('xpBar').style.width=Math.round(X.frac*100)+'%';
   // hero
   const all=goals(),main=all.find(g=>g.pin&&st(g).state!=='avenir')||active()[0]||all[0];
   const trail=$('trail'),done=$('trailDone'),L=trail.getTotalLength();
   if(main){const s=st(main);$('sumKicker').textContent=(main.kind==='defi'?'Défi':'Objectif')+' · jour '+s.day+' sur '+s.total;$('sumName').textContent=main.name;$('sumPct').textContent=Math.round(s.pct*100)+' %';$('sumSub').textContent=s.done+' / '+s.target+' séances · '+(s.state==='fini'?'sommet atteint !':s.left+' jours restants');setMe(s.pct)}
   else{$('sumKicker').textContent='Ton sommet';$('sumName').textContent='Choisis ton premier objectif';$('sumPct').textContent='0 %';$('sumSub').textContent='Chaque séance te fait monter d’un pas.';setMe(0)}
-  function setMe(p){const pt=trail.getPointAtLength(L*p);$('me').setAttribute('transform','translate('+pt.x+' '+pt.y+')');done.style.strokeDasharray=L*p+' '+L}
+  function setMe(p){const draw=q=>{const pt=trail.getPointAtLength(L*q);$('me').setAttribute('transform','translate('+pt.x+' '+pt.y+')');done.style.strokeDasharray=L*q+' '+L};const from=mePct??0;mePct=p;cancelAnimationFrame(meAnim);if(RM.matches||Math.abs(p-from)<.0005){draw(p);return}const t0=performance.now(),D=1400;const step=n=>{const k=Math.min(1,(n-t0)/D),e=1-(1-k)**3;draw(from+(p-from)*e);if(k<1)meAnim=requestAnimationFrame(step)};meAnim=requestAnimationFrame(step)}
   // today
   const act=active(),tl=$('todayList');
   if(!S.goals.size)tl.innerHTML='<p class="mut" style="margin:0">Commence par un objectif. Un clic suffit :</p><div class="presets">'+PRE.map((p,i)=>'<button type="button" data-pre="'+i+'"><b>'+esc(p.name)+'</b><br><small class="mut">'+(p.unit==='m'?p.n+' mois':p.n+' jours')+(p.per<7?' · '+p.per+'×/sem.':' · chaque jour')+'</small></button>').join('')+'</div>';
@@ -468,14 +678,15 @@ function answer(id,d,v,silent){
   const g=S.goals.get(id);if(!g)return;const log={...(g.log||{})};
   if(log[d]===v)delete log[d];else log[d]=v;
   const before=xpInfo().lv;putGoal({...g,log});
+  if(log[d]===0)play('no');if(log[d]===1){const s2=st(S.goals.get(id));if(s2.done>=s2.target){play('summit');confetti(innerWidth/2,innerHeight/3,200,1.4)}else{play('yes');confetti(...at(answer.src),60)}}
   if(log[d]===1&&!silent){const b=$('bar-'+id);if(b){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}const s=st(S.goals.get(id));toast(s.done>=s.target?'Sommet atteint ! Objectif accompli.':xpInfo().lv>before?'Niveau '+xpInfo().lv+' : '+LV[Math.min(LV.length-1,xpInfo().lv-1)]+' !':'+10 XP · '+Math.round(s.pct*100)+' % du chemin')}
 }
-function addPreset(i){const p=PRE[i],t=today();const g={id:'g'+Date.now().toString(36),name:p.name,cat:p.cat,kind:p.kind,q:p.q,per:p.per,start:t,n:p.n,unit:p.unit,end:endFrom(t,p.n,p.unit),log:{},created:Date.now(),pin:!S.goals.size};putGoal(g);toast('« '+p.name+' » ajouté. Bonne ascension !')}
+function addPreset(i){const p=PRE[i],t=today();const g={id:'g'+Date.now().toString(36),name:p.name,cat:p.cat,kind:p.kind,q:p.q,per:p.per,start:t,n:p.n,unit:p.unit,end:endFrom(t,p.n,p.unit),log:{},created:Date.now(),pin:!S.goals.size};putGoal(g);play('yes');toast('« '+p.name+' » ajouté. Bonne ascension !')}
 
 document.addEventListener('click',e=>{
   const b=e.target.closest('button,[data-add]');if(!b)return;const ds=b.dataset;
-  if(ds.ans!=null)answer(ds.id,today(),+ds.ans);
-  else if(ds.day){const g=S.goals.get(ds.id),v=(g.log||{})[ds.day];const log={...(g.log||{})};if(v===undefined)log[ds.day]=1;else if(v===1)log[ds.day]=0;else delete log[ds.day];putGoal({...g,log})}
+  if(ds.ans!=null){answer.src=b;answer(ds.id,today(),+ds.ans)}
+  else if(ds.day){const g=S.goals.get(ds.id),v=(g.log||{})[ds.day];play(v===undefined?'check':'tap');const log={...(g.log||{})};if(v===undefined)log[ds.day]=1;else if(v===1)log[ds.day]=0;else delete log[ds.day];putGoal({...g,log})}
   else if(ds.pre!=null)addPreset(+ds.pre);
   else if(ds.pin){const id=ds.pin;S.goals.forEach(g=>{const want=g.id===id?!g.pin:false;if(!!g.pin!==want)putGoal({...g,pin:want})})}
   else if(ds.edit)openGoal(S.goals.get(ds.edit));
@@ -499,7 +710,7 @@ $('gForm').addEventListener('submit',e=>{
   e.preventDefault();const name=$('gName').value.trim();if(!name)return;
   const n=clamp(Math.round(+$('gN').value||1),1,999),start=$('gStart').value||today(),unit=$('gUnit').value;
   const g={...(editing||{id:'g'+Date.now().toString(36),log:{},created:Date.now(),pin:!S.goals.size}),name,kind:$('gKind').value,cat:$('gCat').value,q:$('gQ').value.trim(),start,n,unit,per:+$('gPer').value,end:endFrom(start,n,unit)};
-  putGoal(g);$('gDlg').close();toast(editing?'Modifié.':'Objectif créé. C’est parti !');
+  putGoal(g);$('gDlg').close();play('yes');toast(editing?'Modifié.':'Objectif créé. C’est parti !');
 });
 
 /* daily prompt */
@@ -518,7 +729,7 @@ function showAsk(){
   $('askPct').textContent=Math.round(s.pct*100)+' %';$('askPct').style.color=CAT[g.cat][1];
   $('askSub').textContent='Jour '+s.day+' sur '+s.total+(s.streak?' · série de '+s.streak+' j':'');
 }
-const next=v=>{const id=queue.shift();if(v!=null)answer(id,today(),v,true);if(queue.length)showAsk();else{$('ask').close();if(v===1)toast('Journée validée. Tu montes !')}};
+const next=v=>{const id=queue.shift();answer.src=v===1?$('askYes'):null;if(v!=null)answer(id,today(),v,true);if(queue.length)showAsk();else{$('ask').close();if(v===1)toast('Journée validée. Tu montes !')}};
 $('askYes').onclick=()=>next(1);$('askNo').onclick=()=>next(0);$('askLater').onclick=()=>$('ask').close();
 
 /* journal */
@@ -529,7 +740,7 @@ $('jDate').value=today();$('jDate').max=today();
 $('jDate').addEventListener('change',()=>loadJ($('jDate').value||today()));
 $('jForm').addEventListener('submit',e=>{e.preventDefault();const d=$('jDate').value||today(),num=v=>v===''?null:+v;
   const first=!S.journal.has(d);putJ({date:d,humeur:+$('jHumeur').value,energie:+$('jEnergie').value,mental:+$('jMental').value,sommeil:num($('jSommeil').value),poids:num($('jPoids').value),note:$('jNote').value.trim(),ts:Date.now()});
-  $('jHint').textContent='Enregistré.';toast(first?'+5 XP · journée notée':'Journal mis à jour')});
+  play('check');$('jHint').textContent='Enregistré.';toast(first?'+5 XP · journée notée':'Journal mis à jour')});
 
 /* daily list */
 let tOff=0;const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
@@ -549,8 +760,8 @@ $('tForm').addEventListener('submit',e=>{e.preventDefault();const text=$('tText'
   $('tText').value='';saveLocal();renderTodo();$('tText').focus()});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset,d=addDays(today(),tOff);
   if(ds.dn!=null){tOff=+ds.dn;document.querySelectorAll('#dnav button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderTodo()}
-  else if(ds.tck){const day=dayOf(d);day.done[ds.tck]=!day.done[ds.tck];if(!day.done[ds.tck])delete day.done[ds.tck];saveLocal();render();
-    const it=itemsFor(d);if(day.done[ds.tck]&&it.every(i=>day.done[i.id]))toast('Liste terminée ! Journée parfaite.');else if(day.done[ds.tck])toast('+2 XP')}
+  else if(ds.tck){const day=dayOf(d);day.done[ds.tck]=!day.done[ds.tck];if(!day.done[ds.tck])delete day.done[ds.tck];const pos=at(b);saveLocal();render();
+    const it=itemsFor(d);if(day.done[ds.tck]&&it.every(i=>day.done[i.id])){play('perfect');confetti(innerWidth/2,innerHeight/2,140,1.2);toast('Liste terminée ! Journée parfaite.')}else if(day.done[ds.tck]){play('check');confetti(pos[0],pos[1],24,.6);toast('+2 XP')}else play('uncheck')}
   else if(ds.tdel){const day=dayOf(d);if(ds.rep==='1'){const r=S.routine.find(x=>x.id===ds.tdel);
       if(r){const old=JSON.stringify(S.routine);S.routine=S.routine.filter(x=>x.id!==r.id);saveLocal();render();toast('« '+r.text+' » retiré de tous les jours.',()=>{S.routine=JSON.parse(old);saveLocal();render()})}}
     else{const i=day.items.findIndex(x=>x.id===ds.tdel);if(i>-1){const [it]=day.items.splice(i,1);saveLocal();render();toast('Tâche supprimée.',()=>{day.items.splice(i,0,it);saveLocal();render()})}}}
@@ -559,15 +770,123 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 /* backup */
 $('bkOut').onclick=()=>{const data=localStorage.getItem(LS)||'{}';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type:'application/json'}));a.download='ascension-'+today()+'.json';document.body.appendChild(a);a.click();a.remove()};
 $('bkIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const o=JSON.parse(await f.text());if(!o||typeof o!=='object'||!Array.isArray(o.goals))throw 0;
-  S.goals=new Map(o.goals.map(g=>[g.id,g]));S.journal=new Map((o.journal||[]).map(j=>[j.date,j]));S.routine=o.routine||[];S.days=o.days||{};saveLocal();render();loadJ($('jDate').value||today());toast('Sauvegarde restaurée.')}catch(x){toast('Fichier de sauvegarde invalide.')}e.target.value=''};
+  S.goals=new Map(o.goals.map(g=>[g.id,g]));S.journal=new Map((o.journal||[]).map(j=>[j.date,j]));S.routine=o.routine||[];S.days=o.days||{};S.gal=o.gal||S.gal;saveLocal();render();loadJ($('jDate').value||today());toast('Sauvegarde restaurée.')}catch(x){toast('Fichier de sauvegarde invalide.')}e.target.value=''};
 
 /* toast */
 let tt;function toast(m,undo){$('toastMsg').textContent=m;const u=$('toastUndo');u.hidden=!undo;u.onclick=()=>{undo&&undo();$('toast').hidden=true};$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,undo?6000:2600)}
 
+/* ---------- galerie privée (IndexedDB, sur l'appareil uniquement) ---------- */
+const PH=new Map();// date -> {date, thumbURL}
+const PDB=new Promise((res,rej)=>{try{const r=indexedDB.open('ascension-photos',1);r.onupgradeneeded=()=>{r.result.createObjectStore('full');r.result.createObjectStore('thumb')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
+const idb=(store,mode,fn)=>PDB.then(db=>new Promise((res,rej)=>{const t=db.transaction(store,mode),o=t.objectStore(store);let out;const r=fn(o);if(r)r.onsuccess=()=>out=r.result;t.oncomplete=()=>res(out);t.onerror=t.onabort=()=>rej(t.error)}));
+async function loadThumbs(){try{const db=await PDB;await new Promise((res,rej)=>{const t=db.transaction('thumb'),c=t.objectStore('thumb').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){PH.set(cur.key,{date:cur.key,url:URL.createObjectURL(cur.value)});cur.continue()}};t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch(e){}render();renderGal()}
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const k=Math.min(1,max/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.round(im.naturalWidth*k),h=Math.round(im.naturalHeight*k),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('encode')),'image/jpeg',q)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('decode'))};im.src=u})}
+async function addPhoto(file,dateK){
+  if(!file)return;const d=dateK||today();
+  try{const [full,th]=await Promise.all([shrink(file,1440,.85),shrink(file,320,.72)]);
+    await idb('full','readwrite',o=>o.put(full,d));await idb('thumb','readwrite',o=>o.put(th,d));
+    const old=PH.get(d);if(old)URL.revokeObjectURL(old.url);PH.set(d,{date:d,url:URL.createObjectURL(th)});
+    if(!S.gal.start){S.gal.start=d;saveLocal()}
+    try{navigator.storage?.persist?.()}catch(e){}
+    play('shutter');setTimeout(()=>play('yes'),180);confetti(innerWidth/2,innerHeight/3,70);
+    const n=galStats();toast(old?'Photo du jour remplacée.':'Photo du jour '+n.day+' enregistrée. Continue !');
+    cmp.to=d;render();renderGal()
+  }catch(e){toast(e?.name==='QuotaExceededError'?'Plus de place sur l’iPhone pour les photos.':'Impossible d’enregistrer cette photo.')}
+}
+const fullURL={};async function getFull(d){if(fullURL[d])return fullURL[d];const b=await idb('full','readonly',o=>o.get(d));if(!b)return PH.get(d)?.url||'';return fullURL[d]=URL.createObjectURL(b)}
+function dropFull(keep){for(const k in fullURL)if(!keep.includes(k)){URL.revokeObjectURL(fullURL[k]);delete fullURL[k]}}
+function galStats(){const start=S.gal.start||[...PH.keys()].sort()[0]||today(),months=S.gal.months||9,end=endFrom(start,months,'m'),total=diff(start,end)+1,day=clamp(diff(start,today())+1,1,total);let n=0;PH.forEach((v,k)=>{if(k>=start&&k<=end)n++});return{start,end,total,day,n,months}}
+const cmp={from:null,to:null};
+async function renderGal(){
+  if(locked()){$('gLock').hidden=false;$('gMain').hidden=true;return}
+  $('gLock').hidden=true;$('gMain').hidden=false;
+  const g=galStats(),dates=[...PH.keys()].sort();
+  $('phDay').textContent='Jour '+g.day;$('phSub').textContent='sur '+g.total+' · '+g.n+' photo'+(g.n>1?'s':'')+' · fin le '+fmt(g.end)+(PH.has(today())?' · photo du jour prise':'');
+  $('phBar').style.width=(g.n/g.total*100)+'%';
+  if(document.activeElement!==$('galStart'))$('galStart').value=g.start;if(document.activeElement!==$('galMonths'))$('galMonths').value=g.months;
+  if(!dates.includes(cmp.from))cmp.from=dates[0]||null;if(!dates.includes(cmp.to))cmp.to=dates[dates.length-1]||null;
+  const opt=sel=>dates.map(d=>'<option value="'+d+'"'+(d===sel?' selected':'')+'>Jour '+(diff(g.start,d)+1)+' · '+fmt(d)+'</option>').join('');
+  $('cFrom').innerHTML=opt(cmp.from);$('cTo').innerHTML=opt(cmp.to);
+  $('cEmpty').hidden=!!dates.length;['cA','cTop','cDiv','lA','lB','cR'].forEach(i=>$(i).hidden=!dates.length);$('tlPlay').disabled=dates.length<2;
+  if(dates.length){const [a,b]=await Promise.all([getFull(cmp.from),getFull(cmp.to)]);dropFull([cmp.from,cmp.to]);if(!tl){$('cA').src=a;$('cB').src=b;$('lA').textContent='Jour '+(diff(g.start,cmp.from)+1);$('lB').textContent='Jour '+(diff(g.start,cmp.to)+1)}}
+  // grille par mois
+  const byM={};dates.slice().reverse().forEach(d=>{const m=d.slice(0,7);(byM[m]||(byM[m]=[])).push(d)});
+  $('pGrid').innerHTML=dates.length?Object.keys(byM).map(m=>'<div class="mh">'+esc(parse(m+'-01').toLocaleDateString('fr-FR',{month:'long',year:'numeric'}))+'</div><div class="pgrid2">'+byM[m].map(d=>'<button type="button" data-ph="'+d+'" aria-label="Photo du '+fmt(d)+'"><img src="'+PH.get(d).url+'" alt="" loading="lazy"><span>J'+(diff(g.start,d)+1)+'</span></button>').join('')+'</div>').join(''):'<p class="mut">Tes photos apparaîtront ici, classées par mois.</p>';
+}
+$('cR').addEventListener('input',e=>{const v=e.target.value;$('cTop').style.clipPath='inset(0 0 0 '+v+'%)';$('cDiv').style.left=v+'%'});
+$('cFrom').onchange=e=>{cmp.from=e.target.value;renderGal()};$('cTo').onchange=e=>{cmp.to=e.target.value;renderGal()};
+['phCam','phImp'].forEach(i=>$(i).addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';addPhoto(f,today())}));
+$('galStart').onchange=e=>{if(e.target.value){S.gal.start=e.target.value;saveLocal();renderGal()}};
+$('galMonths').onchange=e=>{S.gal.months=clamp(Math.round(+e.target.value||9),1,36);saveLocal();renderGal()};
+// timelapse
+let tl=null;
+$('tlPlay').onclick=async()=>{
+  if(tl){stopTL();return}const dates=[...PH.keys()].sort();if(dates.length<2)return;const g=galStats();
+  tl={i:0};$('tlPlay').textContent='Arrêter';$('cTop').hidden=true;$('cDiv').hidden=true;$('cR').hidden=true;$('lB').hidden=true;play('tap');
+  const step=async()=>{if(!tl)return;const d=dates[tl.i];const u=await getFull(d);if(!tl)return;$('cA').src=u;$('lA').textContent='Jour '+(diff(g.start,d)+1)+' · '+fmt(d);
+    dropFull([d,dates[tl.i+1]]);if(dates[tl.i+1])getFull(dates[tl.i+1]);tl.i++;if(tl.i>=dates.length){setTimeout(()=>{if(tl){stopTL();play('perfect')}},900);return}tl.t=setTimeout(step,+$('tlSpeed').value)};step()};
+function stopTL(){if(tl)clearTimeout(tl.t);tl=null;$('tlPlay').textContent='Lancer le timelapse';renderGal()}
+// visionneuse
+let pvD=null;
+async function openPV(d){pvD=d;const g=galStats();$('pvImg').src=await getFull(d);$('pvDate').textContent=parse(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('pvDay').textContent='Jour '+(diff(g.start,d)+1)+' sur '+g.total;$('pvDel').textContent='Supprimer';$('pvDel').dataset.armed='';if(!$('phView').open)$('phView').showModal()}
+const pvMove=k=>{const ds=[...PH.keys()].sort(),i=ds.indexOf(pvD)+k;if(ds[i]){play('tap');openPV(ds[i])}};
+$('pvPrev').onclick=()=>pvMove(-1);$('pvNext').onclick=()=>pvMove(1);$('pvClose').onclick=()=>$('phView').close();
+$('phView').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')pvMove(-1);if(e.key==='ArrowRight')pvMove(1)});
+let sx=null;$('pvImg').addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});$('pvImg').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50)pvMove(dx<0?1:-1);sx=null});
+$('pvDel').onclick=async()=>{const b=$('pvDel');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Toucher encore pour supprimer définitivement';return}
+  const d=pvD;await idb('full','readwrite',o=>o.delete(d));await idb('thumb','readwrite',o=>o.delete(d));const v=PH.get(d);if(v)URL.revokeObjectURL(v.url);PH.delete(d);if(fullURL[d]){URL.revokeObjectURL(fullURL[d]);delete fullURL[d]}
+  $('phView').close();play('uncheck');toast('Photo supprimée.');render();renderGal()};
+
+/* ---------- code de la galerie ---------- */
+let unlocked=false;
+const pinHash=()=>{try{return localStorage.getItem('ascension-pin')||''}catch(e){return''}};
+const locked=()=>!!pinHash()&&!unlocked;
+async function hash(p){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('ascension:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+let pin='',pinMode='unlock',pinFirst='';
+$('pad').innerHTML=[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(k=>k===''?'<span></span>':'<button type="button" data-k="'+k+'"'+(k==='⌫'?' aria-label="Effacer"':'')+'>'+k+'</button>').join('');
+function openPin(mode){pinMode=mode;pin='';pinFirst='';drawPin();$('pinTitle').textContent=mode==='unlock'?'Galerie privée':'Nouveau code';$('pinSub').textContent=mode==='unlock'?'Entre ton code à 4 chiffres':'Choisis un code à 4 chiffres';$('pinForgot').hidden=mode!=='unlock';$('pinDlg').showModal()}
+const drawPin=()=>[...$('pinDots').children].forEach((d,i)=>d.classList.toggle('on',i<pin.length));
+$('pad').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;play('tap');
+  if(k==='⌫')pin=pin.slice(0,-1);else if(pin.length<4)pin+=k;drawPin();if(pin.length<4)return;
+  const bad=()=>{play('wrong');const d=$('pinDots');d.classList.remove('bad');void d.offsetWidth;d.classList.add('bad');pin='';setTimeout(drawPin,250)};
+  if(pinMode==='unlock'){if(await hash(pin)===pinHash()){unlocked=true;play('unlock');$('pinDlg').close();renderGal()}else bad()}
+  else if(!pinFirst){pinFirst=pin;pin='';$('pinSub').textContent='Confirme ton code';setTimeout(drawPin,150)}
+  else if(pin===pinFirst){try{localStorage.setItem('ascension-pin',await hash(pin))}catch(x){}unlocked=true;play('unlock');$('pinDlg').close();toast('Code enregistré. La galerie se verrouille quand tu quittes l’app.');syncSettings()}
+  else{bad();pinFirst='';$('pinSub').textContent='Les codes ne correspondent pas. Recommence.'}});
+$('pinCancel').onclick=()=>$('pinDlg').close();
+$('pinForgot').onclick=async()=>{const b=$('pinForgot');if(!b.dataset.armed){b.dataset.armed='1';b.textContent='Effacer toutes les photos et le code ?';setTimeout(()=>{b.dataset.armed='';b.textContent='Code oublié ?'},5000);return}
+  b.dataset.armed='';b.textContent='Code oublié ?';await idb('full','readwrite',o=>o.clear());await idb('thumb','readwrite',o=>o.clear());PH.forEach(v=>URL.revokeObjectURL(v.url));PH.clear();try{localStorage.removeItem('ascension-pin')}catch(e){}
+  $('pinDlg').close();toast('Photos et code effacés.');syncSettings();render();renderGal()};
+$('gUnlock').onclick=()=>openPin('unlock');
+$('pinSet').onclick=()=>openPin('set');
+$('pinOff').onclick=()=>{if(locked()){openPin('unlock');return}try{localStorage.removeItem('ascension-pin')}catch(e){}toast('Code retiré.');syncSettings()};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&pinHash()){unlocked=false;if($('phView').open)$('phView').close();stopTL&&tl&&stopTL();renderGal()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b){play('tap');openPV(b.dataset.ph)}});
+
+/* ---------- réglages ---------- */
+function syncSettings(){$('setSnd').checked=PREF.snd;$('setAmb').checked=PREF.amb;$('setFx').checked=PREF.fx;$('sndBtn').setAttribute('aria-pressed',PREF.snd);$('sndWave').style.display=PREF.snd?'':'none';$('pinSet').textContent=pinHash()?'Changer le code de la galerie':'Définir le code de la galerie';$('pinOff').hidden=!pinHash()}
+$('sndBtn').onclick=()=>{PREF.snd=!PREF.snd;if(!PREF.snd){PREF.amb=false;ambOff()}savePref();syncSettings();play('check')};
+$('setSnd').onchange=e=>{PREF.snd=e.target.checked;if(!PREF.snd){PREF.amb=false;ambOff()}savePref();syncSettings();play('check')};
+$('setAmb').onchange=e=>{PREF.amb=e.target.checked;if(PREF.amb){PREF.snd=true;ambOn()}else ambOff();savePref();syncSettings()};
+$('setFx').onchange=e=>{PREF.fx=e.target.checked;savePref();if(PREF.fx)confetti(innerWidth/2,innerHeight/2,60)};
+// iOS : l'audio ne démarre qu'après un toucher
+addEventListener('pointerdown',()=>{if(PREF.snd)ac();if(PREF.amb&&!AMB)ambOn()},{passive:true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){ambOff()}});
+
+/* ---------- navigation par onglets ---------- */
+const VIEWS=['accueil','liste','objectifs','galerie','progres'];
+function route(){let v=location.hash.slice(1);if(v==='progression')v='progres';if(!VIEWS.includes(v))v='accueil';
+  document.querySelectorAll('[data-view]').forEach(s=>s.hidden=s.dataset.view!==v);
+  document.querySelectorAll('.tabbar a').forEach(a=>{if(a.dataset.tab===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(v==='galerie'){renderGal();if(locked()&&!$('pinDlg').open)openPin('unlock')}else if(tl)stopTL();
+  if(v==='progres')drawChart();scrollTo(0,0)}
+addEventListener('hashchange',route);
+document.querySelector('.tabbar').addEventListener('click',()=>play('tap'));
+
 /* day rollover */
 let day=today();setInterval(()=>{if(today()!==day){day=today();$('jDate').max=day;render();maybeAsk()}},60000);
 
-loadJ(today());render();
+loadJ(today());syncSettings();route();render();loadThumbs();
 
 $('sync').textContent='Enregistré sur cet appareil';
 setTimeout(maybeAsk,600);
